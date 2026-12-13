@@ -1,60 +1,68 @@
 # Hugin Cyber
 
-A power tool for web security testing — scanner, repeater, intruder, and AI agent in one Rust binary. No accounts, no telemetry, no cloud.
+A power tool for web security testing: proxy, scanner, intruder, repeater and AI
+agent in one Rust binary. Local-first.
 
 ---
 
-<img src="https://raw.githubusercontent.com/HuginCyber/Hugin/main/assets/og-card.png" alt="Hugin — a power tool for web security testing" width="100%">
+<img src="https://raw.githubusercontent.com/HuginCyber/Hugin/main/assets/og-card.png" alt="Hugin, a power tool for web security testing" width="100%">
 
-## What is Hugin?
+<img src="https://raw.githubusercontent.com/HuginCyber/Hugin/main/assets/dashboard.webp" alt="Hugin's HTTP History view: captured flows with status, host, method, path, response size and timing" width="100%">
 
-Hugin is a local-first security testing tool built in Rust. One binary, no accounts, no telemetry. You see everything and send anything.
+## What Hugin does
 
-### Core capabilities
+Hugin sits between your browser and a target. It captures the traffic, lets you
+change it in flight, scans it for vulnerabilities, and replays or fuzzes anything
+you captured. It runs on your machine from one binary.
 
-- **Intercepting proxy** — HTTP/1.1, HTTP/2, HTTP/3, WebSocket, WebTransport. TLS fingerprint passthrough. Live tampering.
-- **Active scanner** — 46 checks that send payloads and confirm real bugs. SQLi, XSS, SSTI, SSRF, JWT, OAuth, GraphQL, race conditions, request smuggling, and more.
-- **Passive scanner** — 42 checks that analyze traffic without sending anything.
-- **Intruder** — fuzzer with payload generators, processors, grep matching, and rate control.
-- **Repeater** — capture, modify, and replay any request across HTTP/1.1, HTTP/2, and HTTP/3.
-- **AI agent** — 162 MCP tools. Connect Claude, Cursor, or any MCP-compatible LLM to drive the proxy, run scans, and triage findings.
-- **Race condition engine** — single-packet and last-byte sync for TOCTOU bugs.
-- **OOB detection** — built-in OAST server. DNS, HTTP, HTTPS, SMTP, LDAP, FTP, SMB.
-- **Crawler** — static + headless browser crawling, JS analysis, anti-fingerprinting.
-- **TLS fingerprint mirage** — JA3/JA4 mimicry, H2 fingerprint, header/font/navigator spoofing.
-- **JS bundle engine** — deminify, source map extraction, DOM XSS sink analysis.
-- **Mobile analysis** — Android/iOS static analysis, APK decompilation, Frida dynamic instrumentation.
-- **Lua extensions** — 14 hook points, permission-gated sandbox.
-- **Synaps WASM modules** — community scanner modules, sandboxed via Wasmtime.
+- **Proxy**: HTTP/1.1, HTTP/2, HTTP/3 and WebSocket, plus WebTransport session
+  capture, with TLS fingerprint passthrough and live tampering
+- **Scanner**: 64 active checks that confirm a bug before filing it, and 47
+  passive checks that read the traffic without sending anything
+- **Intruder**: 21 payload generators, 32 processors, sniper through cluster bomb
+- **Repeater**: replay and modify a request over HTTP/1.1, HTTP/2 or HTTP/3
+- **AI agent**: 176 MCP tools, so opencode, Codex, Cursor or any MCP client can
+  drive the proxy, scanner and findings
+- **Race conditions**: single-packet and last-byte sync
+- **Oastify**: blind callbacks over 8 protocols, with no external collaborator
+- **Crawler** and **Mirage**: headless browsing, plus browser TLS and H2
+  fingerprints
+- **JS bundles**, **Nerve**, **content discovery**, **mobile analysis**, **Lua
+  extensions** and **Synaps** WebAssembly modules
 
 ### Pricing
 
-- **Community** — free, forever. No account required.
-- **Pro** — 7 EUR/month flat. Race engine, BAC audit, smuggling, WASM modules, Lua extensions, collaboration, full MCP surface.
-- **Students** — 12 months of Pro free with GitHub Student Developer Pack.
+- **Community**: free for personal and educational use, no account
+- **Pro**: 10 EUR per month, prepaid, for paid client work. Adds the offensive
+  toolkit, collaboration, multi-project isolation and the full 176-tool MCP
+  surface
+- **Students**: 12 months of Pro with the GitHub Student Developer Pack
 
 ### Privacy
 
-No telemetry. No analytics. No crash reporting. Your traffic never leaves your machine. Accounts are anonymous IDs. Payments via Stripe or Bitcoin/Monero. No KYC.
+No telemetry or crash reports, and your traffic stays on your machine. Accounts are anonymous IDs with no email or password. Card payments go
+through Stripe, crypto through BTCPay Server (Bitcoin and Monero), with no KYC.
 
 ## Repositories
 
 | Repo | Description |
 |------|-------------|
-| [Hugin](https://github.com/HuginCyber/Hugin) | Community hub — bug reports, feature requests, discussions, releases |
+| [Hugin](https://github.com/HuginCyber/Hugin) | Community hub: bug reports, feature requests, discussions, releases |
 | [synaps-community](https://github.com/HuginCyber/synaps-community) | WASM vulnerability-detection modules for the Hugin scanner |
+| [homebrew-tap](https://github.com/HuginCyber/homebrew-tap) | Homebrew cask: `brew install --cask hugin` |
 
 ## Links
 
 - **Website:** [hugin.nu](https://hugin.nu)
-- **Documentation:** [hugin.nu/docs](https://hugin.nu/docs)
+- **Documentation:** [docs.hugin.nu](https://docs.hugin.nu/docs/)
 - **Download:** [hugin.nu/download](https://hugin.nu/download)
 - **X / Twitter:** [@HuginCyber](https://x.com/HuginCyber)
 - **LinkedIn:** [Hugin Cyber](https://www.linkedin.com/company/hugin-cyber)
-- **Built by:** [Dodu Security](https://dodu.se) — the studio behind Hugin, and
-  fixed-fee smart contract and web application audits for protocol teams
-  ([Web3 landing page](https://dodusecurity.xyz))
+- **Built by:** [Dodu Security](https://dodu.se), the studio behind Hugin, for
+  fixed-fee smart contract and web application audits
 
 ## License
 
-Hugin is proprietary software. The Community tier is free to use. See [hugin.nu/pricing](https://hugin.nu/pricing) for details.
+Hugin is proprietary software. Community is free for personal and educational
+use; paid work needs a Pro licence. See
+[hugin.nu/pricing](https://hugin.nu/pricing).
