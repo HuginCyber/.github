@@ -40,8 +40,9 @@ you captured. It runs on your machine from one binary.
 
 ### Privacy
 
-No telemetry or crash reports, and your traffic stays on your machine. Accounts are anonymous IDs with no email or password. Card payments go
-through Stripe, crypto through BTCPay Server (Bitcoin and Monero), with no KYC.
+No telemetry or crash reports, and your traffic stays on your machine.
+Accounts are anonymous IDs with no email or password. Card payments go through
+Stripe, crypto through BTCPay Server (Bitcoin and Monero), with no KYC.
 
 ## Repositories
 
